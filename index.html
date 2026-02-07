@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mammi ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap');
+        
+        body {
+            background: radial-gradient(circle, #fff5f5 0%, #fed7e2 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+        .romantic-font { font-family: 'Dancing+Script', cursive; }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <div class="max-w-md w-full bg-white/80 backdrop-blur-sm p-8 rounded-3xl shadow-2xl text-center border-2 border-pink-200">
+        <div class="text-6xl mb-6 floating">❤️</div>
+
+        <h1 class="romantic-font text-5xl text-pink-600 mb-4">Hey Mammi...</h1>
+        
+        <p class="text-gray-700 text-lg italic mb-6 leading-relaxed">
+            "nakupenda sana Mammi na naeza taka ii day ikuwe one of our many beautiful memories"
+        </p>
+
+        <h2 class="text-2xl font-bold text-gray-800 mb-8">Will you be my Valentine?</h2>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center" id="button-container">
+            <button onclick="celebrate()" 
+                    class="bg-pink-500 hover:bg-pink-600 text-white px-10 py-3 rounded-full font-bold transition-all transform hover:scale-110 shadow-lg">
+                YES! 💍
+            </button>
+            
+            <button id="noButton" onmouseover="moveButton()" 
+                    class="bg-gray-200 text-gray-500 px-8 py-3 rounded-full font-medium transition-all">
+                No
+            </button>
+        </div>
+
+        <div id="successMessage" class="hidden mt-8 transition-all">
+            <h3 class="romantic-font text-4xl text-pink-500 mb-2">Yay! See you then! ❤️</h3>
+            <p class="text-gray-500">You've made me the happiest person ever.</p>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noButton');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            const container = document.getElementById('button-container');
+            const success = document.getElementById('successMessage');
+            
+            container.classList.add('hidden');
+            success.classList.remove('hidden');
+            
+            // Simple confetti effect
+            for(let i=0; i<50; i++) {
+                createHeart();
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.transition = 'all 3s linear';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.top = '-10vh';
+                heart.style.opacity = '0';
+            }, 100);
+
+            setTimeout(() => heart.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
